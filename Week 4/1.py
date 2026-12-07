@@ -18,3 +18,36 @@ df = pd.DataFrame(data)
 print(df)
 
 
+X = df[["Size"]]
+y = df["Price"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.2, random_state = 42)
+
+print("Training Records:",len(X_train))
+print("Testing Records:",len(X_test))
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Actual prices:")
+print(y_test.values)
+
+print("Predicted Values")
+print(y_pred)
+
+print("Slope:",model.coef_[0])
+print("Intercept:",model.intercept_)
+
+mae = mean_absolute_error(y_test, y_pred)
+print("MAE:",mae)
+
+mse = mean_squared_error(y_test ,y_pred)
+print("MSE:",mse)
+
+rmse = np.sqrt(mse)
+print("RMSE:",rmse)
+
+r2 = r2_score(y_test, y_pred)
+print("R2 Score:",r2)
