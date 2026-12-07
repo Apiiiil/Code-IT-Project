@@ -51,3 +51,11 @@ print("RMSE:",rmse)
 
 r2 = r2_score(y_test, y_pred)
 print("R2 Score:",r2)
+
+plt.scatter(y_test, y_pred)
+
+plt.xlabel("Actual Prices")
+plt.ylabel("Predicted Prices")
+plt.title("Actual vs Predicted House Prices")
+
+plt.show()
