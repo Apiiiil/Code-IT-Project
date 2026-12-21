@@ -14,3 +14,22 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import precision_score, recall_score, f1_score
 from sklearn.model_selection import cross_val_score
+
+df = pd.read_csv("Week 6/train.csv")
+
+print(df.head())
+print(df.shape)
+
+
+df = df[["Pclass","Sex","Age","SibSp",
+         "Parch", "Fare", "Embarked", "Cabin","Survived"]].copy()
+
+df["Age"] = df["Age"].fillna(df["Age"].median())
+df["Embarked"] = df["Embarked"].fillna(df["Embarked"].mode()[0])
+df["Cabin"] = df["Cabin"].fillna(df["Cabin"].mode()[0])
+
+print(df.isnull().sum())
+
+df = pd.get_dummies(df, columns=["Sex","Embarked"], drop_first=True, dtype=int)
+print(df.head())
+
