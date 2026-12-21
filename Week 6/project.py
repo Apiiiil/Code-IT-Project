@@ -33,3 +33,10 @@ print(df.isnull().sum())
 df = pd.get_dummies(df, columns=["Sex","Embarked"], drop_first=True, dtype=int)
 print(df.head())
 
+X = df.drop("Survived", axis=1)
+y = df["Survived"]
+
+X_train, X_test , y_train , y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+
+
