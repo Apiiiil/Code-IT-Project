@@ -26,7 +26,7 @@ df = df[["Pclass","Sex","Age","SibSp",
 
 df["Age"] = df["Age"].fillna(df["Age"].median())
 df["Embarked"] = df["Embarked"].fillna(df["Embarked"].mode()[0])
-df["Cabin"] = df["Cabin"].fillna(df["Cabin"].mode()[0])
+df = df.drop("Cabin",axis=1)
 
 print(df.isnull().sum())
 
@@ -38,5 +38,28 @@ y = df["Survived"]
 
 X_train, X_test , y_train , y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
+k_values = [1, 3, 5, 7, 9]
+k_scores = []
 
+for k in k_values:
+
+  
+    model = make_pipeline(
+        StandardScaler(),
+        KNeighborsClassifier(n_neighbors=k)
+    )
+
+    scores = cross_val_score(
+        model, X_train, y_train, cv=5, scoring="accuracy"
+    )
+
+    k_scores.append(scores.mean())
+
+    print("K:", k, "Accuracy:", scores.mean())
+
+plt.plot(k_values, k_scores, marker="o")
+plt.xlabel("Value of K")
+plt.ylabel("Validation Accuracy")
+plt.title("Effect of K on KNN Accuracy")
+plt.show()
 
